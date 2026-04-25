@@ -14,7 +14,7 @@ const projects = [
     title: "E-commerce Website",
     description:
       "A modern online store with cart, filtering and search features.",
-    image: "/images/project1.jpg",
+    image: "",
     tech: ["React", "Tailwind", "JavaScript"],
     live: "#",
     github: "#",
@@ -22,15 +22,15 @@ const projects = [
   {
     title: "Portfolio Website",
     description: "Personal portfolio with animations and responsive design.",
-    image: "/images/project2.jpg",
+    image: "src/assets/images/portfolio.png",
     tech: ["React", "Framer Motion"],
-    live: "#",
+    live: "https://portfolio-amb.vercel.app/",
     github: "#",
   },
   {
     title: "Dashboard UI",
     description: "Clean admin dashboard with charts and analytics layout.",
-    image: "/images/project3.jpg",
+    image: "",
     tech: ["React", "Chart.js"],
     live: "#",
     github: "#",
