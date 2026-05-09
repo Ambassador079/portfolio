@@ -1,13 +1,9 @@
-import Home from "./components/Navbar";
-import Herosection from "./components/Herosection";
-import Projects from "./pages/Projects";
+import Home from "./pages/Home";
 
 const App = () => {
   return (
     <div>
       <Home />
-      <Herosection />
-      <Projects />
     </div>
   );
 };

@@ -11,13 +11,13 @@ const projects = [
     github: "https://github.com/Ambassador079/Ucanada",
   },
   {
-    title: "E-commerce Website",
+    title: "Chiamaka weekend's meal",
     description:
       "A modern online store with cart, filtering and search features.",
-    image: "",
+    image: "src/assets/images/chiamaka.png",
     tech: ["React", "Tailwind", "JavaScript"],
-    live: "#",
-    github: "#",
+    live: "https://chi-amaka.vercel.app/",
+    github: "https://github.com/Ambassador079/chi-amaka",
   },
   {
     title: "Portfolio Website",
@@ -28,11 +28,11 @@ const projects = [
     github: "#",
   },
   {
-    title: "Dashboard UI",
+    title: "Kassy beauty",
     description: "Clean admin dashboard with charts and analytics layout.",
-    image: "",
+    image: "src/assets/images/kassy.png",
     tech: ["React", "Chart.js"],
-    live: "#",
+    live: "https://kassy-beauty.vercel.app/",
     github: "#",
   },
 ];

@@ -35,435 +35,173 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => (document.body.style.overflow = "");
   }, [menuOpen]);
 
   return (
     <>
       <motion.header
-        initial={{ y: -72, opacity: 0 }}
+        initial={{ y: -70, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6 }}
+        className="fixed top-0 left-0 w-full z-50 border-b border-white/10 backdrop-blur-xl"
         style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100%",
-          zIndex: 50,
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
           backgroundColor: scrolled
-            ? "rgba(10,10,10,0.92)"
-            : "rgba(10,10,10,0.55)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-          transition: "background-color 0.4s ease",
+            ? "rgba(10,10,10,0.9)"
+            : "rgba(10,10,10,0.5)",
         }}
       >
-        <div
-          style={{
-            maxWidth: "1100px",
-            margin: "0 auto",
-            padding: "0 24px",
-            height: "64px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+        {/* 🔥 animated surface */}
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          animate={{
+            background: [
+              "linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent)",
+              "linear-gradient(300deg, transparent, rgba(255,255,255,0.05), transparent)",
+            ],
           }}
-        >
-          {/* ── LOGO ── */}
+          transition={{ duration: 6, repeat: Infinity }}
+        />
+
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between relative z-10">
+          {/* LOGO */}
           <motion.a
             href="#home"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.15, duration: 0.5 }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              textDecoration: "none",
-              flexShrink: 0,
-            }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-3"
           >
-            <div
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "8px",
-                overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.2)",
-                backgroundColor: "#2563eb",
-                flexShrink: 0,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
+            <div className="w-9 h-9 rounded-lg overflow-hidden border border-white/20 bg-blue-600 flex items-center justify-center">
               <img
                 src="src/assets/images/IMG_3562.jpg"
                 alt="logo"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
+                className="w-full h-full object-cover"
               />
             </div>
-            <div style={{ lineHeight: 1 }}>
-              <p
-                style={{
-                  margin: 0,
-                  color: "#fff",
-                  fontWeight: 600,
-                  fontSize: "15px",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Ambassador
-              </p>
-              <p
-                style={{
-                  margin: "3px 0 0",
-                  color: "rgba(255,255,255,0.3)",
-                  fontSize: "9px",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                }}
-              >
+            <div className="leading-none">
+              <p className="text-white font-semibold text-sm">Ambassador</p>
+              <p className="text-white/30 text-[10px] tracking-widest uppercase">
                 Labs
               </p>
             </div>
           </motion.a>
 
-          {/* ── DESKTOP NAV — always visible on large screens via inline style ── */}
+          {/* DESKTOP NAV */}
           {!isMobile && (
-            <nav style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+            <nav className="flex items-center gap-2">
               {LINKS.map(({ label, href }, i) => (
                 <motion.a
                   key={label}
                   href={href}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.07, duration: 0.4 }}
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  style={{
-                    color: "rgba(255,255,255,0.55)",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                    padding: "8px 16px",
-                    borderRadius: "8px",
-                    transition: "color 0.2s, background 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "#fff";
-                    e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "rgba(255,255,255,0.55)";
-                    e.currentTarget.style.background = "transparent";
-                  }}
+                  transition={{ delay: i * 0.06 }}
+                  whileHover="hover"
+                  className="relative px-4 py-2 text-sm text-white/60 rounded-lg"
                 >
                   {label}
+
+                  {/* hover bg */}
+                  <motion.span
+                    variants={{
+                      hover: { opacity: 1, scale: 1 },
+                      initial: { opacity: 0, scale: 0.8 },
+                    }}
+                    className="absolute inset-0 bg-white/10 rounded-lg"
+                  />
+
+                  {/* underline */}
+                  <motion.span
+                    className="absolute left-2 right-2 bottom-1 h-[2px] bg-gradient-to-r from-purple-400 to-blue-400"
+                    initial={{ scaleX: 0 }}
+                    whileHover={{ scaleX: 1 }}
+                    style={{ originX: 0 }}
+                  />
                 </motion.a>
               ))}
 
+              {/* github */}
               <motion.a
                 href="https://github.com"
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.48, duration: 0.4 }}
-                whileHover={{ scale: 1.15, rotate: 8 }}
-                whileTap={{ scale: 0.9 }}
-                style={{
-                  marginLeft: "4px",
-                  padding: "8px",
-                  borderRadius: "8px",
-                  color: "rgba(255,255,255,0.45)",
-                  textDecoration: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  transition: "color 0.2s, background 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#fff";
-                  e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "rgba(255,255,255,0.45)";
-                  e.currentTarget.style.background = "transparent";
-                }}
+                whileHover={{ scale: 1.2, rotate: 10 }}
+                className="p-2 text-white/50 hover:text-white"
               >
                 <GitHubIcon />
               </motion.a>
             </nav>
           )}
 
-          {/* ── RIGHT SIDE ── */}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            {/* CTA — desktop only */}
+          {/* RIGHT */}
+          <div className="flex items-center gap-3">
+            {/* CTA */}
             {!isMobile && (
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, scale: 0.85 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.55, duration: 0.4 }}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
+                className="relative px-6 py-2 rounded-full font-semibold text-white overflow-hidden"
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "9px 20px",
-                  borderRadius: "12px",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color: "#fff",
-                  backgroundColor: "#2563eb",
-                  textDecoration: "none",
-                  transition: "background-color 0.2s",
-                  whiteSpace: "nowrap",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "#3b82f6";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "#2563eb";
+                  background: "linear-gradient(135deg, #7c3aed, #2563eb)",
                 }}
               >
-                Hire Me
+                Let’s Chat
+                <motion.span
+                  className="absolute inset-0 bg-white/20 blur-xl"
+                  animate={{ opacity: [0.2, 0.5, 0.2] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
               </motion.a>
             )}
 
-            {/* Hamburger — mobile only */}
+            {/* MOBILE BUTTON */}
             {isMobile && (
-              <motion.button
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                whileTap={{ scale: 0.88 }}
-                onClick={() => setMenuOpen((v) => !v)}
-                aria-label="Toggle menu"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "8px",
-                  color: "rgba(255,255,255,0.6)",
-                  background: "transparent",
-                  border: "none",
-                  cursor: "pointer",
-                  transition: "background 0.2s, color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#fff";
-                  e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-                  e.currentTarget.style.background = "transparent";
-                }}
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="w-9 h-9 flex items-center justify-center text-white/70"
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  {menuOpen ? (
-                    <motion.svg
-                      key="close"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </motion.svg>
-                  ) : (
-                    <motion.svg
-                      key="open"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <line x1="3" y1="6" x2="21" y2="6" />
-                      <line x1="3" y1="12" x2="21" y2="12" />
-                      <line x1="3" y1="18" x2="21" y2="18" />
-                    </motion.svg>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+                ☰
+              </button>
             )}
           </div>
         </div>
       </motion.header>
 
-      {/* ── MOBILE MENU ── */}
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {menuOpen && isMobile && (
           <>
             <motion.div
-              key="backdrop"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+              onClick={() => setMenuOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 40,
-                backgroundColor: "rgba(0,0,0,0.5)",
-                backdropFilter: "blur(4px)",
-              }}
             />
+
             <motion.div
-              key="panel"
-              initial={{ opacity: 0, y: -16, scale: 0.97 }}
+              initial={{ opacity: 0, y: -30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -16, scale: 0.97 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                position: "fixed",
-                top: "72px",
-                left: "16px",
-                right: "16px",
-                zIndex: 50,
-                borderRadius: "16px",
-                border: "1px solid rgba(255,255,255,0.1)",
-                backgroundColor: "rgba(17,17,17,0.97)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                overflow: "hidden",
-              }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              className="fixed top-20 left-4 right-4 bg-black/95 border border-white/10 rounded-2xl p-4 z-50"
             >
-              <nav
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  padding: "16px",
-                  gap: "4px",
-                }}
+              {LINKS.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg"
+                >
+                  {label}
+                </a>
+              ))}
+
+              <a
+                href="#contact"
+                className="block mt-4 text-center bg-blue-600 py-3 rounded-lg text-white font-semibold"
               >
-                {LINKS.map(({ label, href }, i) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    initial={{ opacity: 0, x: -14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.055, duration: 0.28 }}
-                    onClick={() => setMenuOpen(false)}
-                    style={{
-                      padding: "12px 16px",
-                      borderRadius: "12px",
-                      fontSize: "14px",
-                      fontWeight: 500,
-                      color: "rgba(255,255,255,0.6)",
-                      textDecoration: "none",
-                      transition: "color 0.2s, background 0.2s",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = "#fff";
-                      e.currentTarget.style.background =
-                        "rgba(255,255,255,0.08)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-                      e.currentTarget.style.background = "transparent";
-                    }}
-                  >
-                    {label}
-                  </motion.a>
-                ))}
-
-                <div
-                  style={{
-                    margin: "8px 0",
-                    borderTop: "1px solid rgba(255,255,255,0.08)",
-                  }}
-                />
-
-                <motion.a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.25, duration: 0.28 }}
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                    padding: "12px 16px",
-                    borderRadius: "12px",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                    color: "rgba(255,255,255,0.6)",
-                    textDecoration: "none",
-                    transition: "color 0.2s, background 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "#fff";
-                    e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-                    e.currentTarget.style.background = "transparent";
-                  }}
-                >
-                  <GitHubIcon /> GitHub
-                </motion.a>
-
-                <motion.a
-                  href="#contact"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.28 }}
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    marginTop: "4px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "12px",
-                    borderRadius: "12px",
-                    backgroundColor: "#2563eb",
-                    color: "#fff",
-                    fontSize: "14px",
-                    fontWeight: 600,
-                    textDecoration: "none",
-                    transition: "background-color 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "#3b82f6";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "#2563eb";
-                  }}
-                >
-                  Hire Me
-                </motion.a>
-              </nav>
+                Let’s Chat
+              </a>
             </motion.div>
           </>
         )}
